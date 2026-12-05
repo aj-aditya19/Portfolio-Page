@@ -3,38 +3,48 @@
     {
       "title": "Frontend",
       "items": [
-        { "name": "React.js", "level": 92 },
-        { "name": "JavaScript", "level": 90 },
-        { "name": "HTML / CSS", "level": 92 },
-        { "name": "Flutter", "level": 85 }
+        { "name": "React.js" },
+        { "name": "JavaScript" },
+        { "name": "HTML / CSS" },
+        { "name": "Flutter" }
       ]
     },
     {
       "title": "Backend",
       "items": [
-        { "name": "Node.js", "level": 88 },
-        { "name": "Express.js", "level": 86 },
-        { "name": "REST APIs", "level": 88 },
-        { "name": "Socket.io", "level": 78 }
+        { "name": "Node.js" },
+        { "name": "Express.js" },
+        { "name": "REST APIs" },
+        { "name": "Socket.io" }
       ]
     },
     {
       "title": "Data & Infra",
       "items": [
-        { "name": "MongoDB", "level": 85 },
-        { "name": "PostgreSQL", "level": 80 },
-        { "name": "Docker", "level": 75 },
-        { "name": "Git / GitHub", "level": 90 }
+        { "name": "MongoDB" },
+        { "name": "PostgreSQL" },
+        { "name": "Docker" },
+        { "name": "Git / GitHub" }
       ]
     },
     {
       "title": "Exploring",
       "items": [
-        { "name": "Machine Learning", "level": 60 },
-        { "name": "Python", "level": 75 },
-        { "name": "C++", "level": 78 }
+        { "name": "Machine Learning" },
+        { "name": "Data Structures & Algorithms" },
+        { "name": "Mobile App Development" },
+        { "name": "Web Development" },
+        { "name": "Python, Rust, Go, C++" }
       ]
     }
   ],
-  "tools": ["Docker", "Git", "GitHub", "VS Code", "Postman", "Figma", "Firebase"]
+  "tools": [
+    "Docker",
+    "Git",
+    "GitHub",
+    "VS Code",
+    "Postman",
+    "Figma",
+    "Firebase"
+  ]
 }

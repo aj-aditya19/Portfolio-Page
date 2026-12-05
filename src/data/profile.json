@@ -1,31 +1,26 @@
 {
   "name": "Aditya Jaiswal",
   "title": "Full-Stack & Mobile Developer",
-  "tagline": "I build production software end-to-end — web, mobile, and the backend wiring between them.",
+  "tagline": "Build web and mobile application from scratch to production, by establishing connection using backend",
   "location": "Dehradun, Uttarakhand, India",
   "profileImage": "/images/myself.png",
   "logo": "/images/AJ_logo.png",
   "resume": "https://drive.google.com/file/d/1JQvmrRn5gSUDdjFu1CFvCEBLQcVr_HEj/view?usp=drive_link",
   "bio": [
-    "I'm a BCA student and full-stack developer who ships complete products — not just demos. My recent work spans a real-time multiplayer game across three platforms, an AI-powered interview simulator, and a production app delivered to a paying client.",
-    "My stack centers on MERN and Flutter, with Docker and Git holding the workflow together. I'm currently exploring applied machine learning to bring intelligence into the products I build.",
-    "I care about the gap between 'it works on my machine' and 'it works in production' — that gap is most of the job, and it's the part I enjoy most."
+    "I'm such a niche person, also a developer who builds projects from scratch to production. My work doesn't raise any questions, it just works and fulfill the needs of the users completely.",
+    "My goal is to be exceptional program, for which I lean Docker, Github, MERN and Flutter, also the knowledge of production of website from starting",
+    "Ya I use AI tools to made me 90% of the code, but that doesn't mean I don't know, actually I am lazzy..., but believe I doesn't reveal your APIs."
   ],
   "stats": [
     {
       "label": "Projects shipped",
-      "value": 6,
+      "value": 9,
       "suffix": "+"
     },
     {
-      "label": "GPA",
+      "label": "CGPA",
       "value": 9.1,
       "suffix": "/10"
-    },
-    {
-      "label": "Core stack",
-      "value": 5,
-      "suffix": "+"
     }
   ],
   "socials": [
@@ -36,7 +31,7 @@
     },
     {
       "name": "LinkedIn",
-      "url": "https://www.linkedin.com/in/aditya-jaiswal-b71047363/",
+      "url": "https://www.linkedin.com/in/aj-aditya19/",
       "icon": "linkedin"
     },
     {

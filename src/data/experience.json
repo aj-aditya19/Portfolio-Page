@@ -25,7 +25,11 @@
       "location": "Remote",
       "type": "Freelance",
       "description": "Freelance project delivered for Ajeet Photo Shop.",
-      "tech": []
+      "tech": ["Node.js", "Express", "MongoDB", "JavaScript"],
+      "link": {
+        "label": "Live site",
+        "url": "https://ajeet-photo-shop.vercel.app/"
+      }
     },
     {
       "role": "Open Source Contributor",
@@ -61,12 +65,17 @@
       ]
     },
     {
-      "degree": "Senior Secondary (PCM)",
+      "degree": "2nd Class - 12th Class",
       "institution": "Maharishi Vidya Mandir",
       "duration": "2013 — 2024",
       "location": "Dehradun, Uttarakhand",
-      "score": "",
-      "coursework": []
+      "score": "69%",
+      "coursework": [
+        "Physics",
+        "Chemistry",
+        "Mathematics",
+        "English"
+      ]
     }
   ]
 }

@@ -71,10 +71,13 @@ export default function Contact() {
   };
 
   return (
-    <section className="contact-section">
+    <section id="contact" className="contact-section">
       <div className="container">
+        <div className="eyebrow">06 — Let's discuss</div>
+        <h2 className="section-title">
+          My <span className="gradient-text">Contacts.</span>
+        </h2>
         <div className="contact-grid">
-          {/* Left Side */}
           <div className="contact-info">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
@@ -82,12 +85,6 @@ export default function Contact() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              <p className="section-kicker">05 — Contact</p>
-
-              <h2 className="contact-title">
-                Let's build something <span>worth shipping.</span>
-              </h2>
-
               <p className="contact-description">
                 Open to freelance work, internships, and interesting problems.
                 Reach out directly or drop a message.

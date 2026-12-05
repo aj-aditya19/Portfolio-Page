@@ -1,28 +1,25 @@
 [
   {
     "id": "bingo-game",
-    "name": "Bingo Game",
-    "tagline": "Real-time multiplayer Bingo across mobile, web, and server.",
-    "description": "A full multiplayer Bingo system rebuilt from the ground up with three coordinated components: a Flutter mobile app, a Node.js + Socket.io backend for real-time game state, and a React web client. Players join rooms, mark numbers live, and see opponents' boards update instantly.",
+    "name": "BingoGame",
+    "tagline": "Real-time multiplayer BingoGame on web and mobile.",
+    "description": "Multiplayer Bingo Game, was a system built from the ground up with three coordinated components: a Flutter mobile app, a Node.js + Socket.io backend for real-time game state, and a React web client. Players join rooms, mark numbers live, and see opponents' boards update instantly.",
     "cover_image": "/images/bingogame_landing_page.png",
-    "gallery": [
-      "/images/bingogame_landing_page.png"
-    ],
+    "gallery": ["/images/bingogame_landing_page.png"],
     "project_type": "web",
-    "platforms": [
-      "web",
-      "app"
-    ],
-    "level": "Advanced",
-    "build_time": "3 weeks",
+    "platforms": ["web", "app"],
+    "level": "Minor",
+    "build_time": "18 Jan - 9 Jul",
     "year": "2026",
     "status": "Live",
     "tech_stack": [
-      "React",
+      "React.js",
       "Node.js",
       "Socket.io",
       "Flutter",
-      "Express"
+      "Express.js",
+      "MongoDB",
+      "Firebase"
     ],
     "steps": [
       {
@@ -46,44 +43,28 @@
         "detail": "Added win animations, reconnect handling for dropped connections, and deployed web + backend independently."
       }
     ],
-    "documents": [
-      {
-        "label": "System Architecture",
-        "type": "architecture",
-        "description": "Room lifecycle, socket event map, and client/server responsibility split."
-      }
-    ],
+    "documents": [],
     "links": {
       "visit": "https://bingogame-web-t73z.vercel.app/",
       "repo": "https://github.com/aj-aditya19/BingoGame",
-      "apk": "https://github.com/aj-aditya19/BingoGame/releases/download/Version/app-debug.apk"
+      "apk": ""
     },
     "featured": true
   },
   {
     "id": "ai-interview-assistant",
     "name": "AI Interview Assistant",
-    "tagline": "Practice interviews with an AI that listens, watches, and scores you.",
-    "description": "A flagship portfolio project: an AI-powered mock interview platform with live voice input, camera-based presence tracking, and Groq-powered AI scoring of answers. Built to simulate the pressure and feedback loop of a real technical interview.",
+    "tagline": "Practice interviews, PPDT and GD with an AI that listens, watches, and scores you.",
+    "description": "The project that helps user to improve their communications by practicing using an AI-powered features like mock interview platform with live voice input, camera-based presence tracking, and Groq-powered AI scoring of answers. Also includes a PPDT (Picture Perception and Discussion Test) and GD (Group Discussion) module for comprehensive interview preparation.",
     "cover_image": "/images/ai-interview-assistant_landing_page.png",
-    "gallery": [
-      "/images/ai-interview-assistant_landing_page.png"
-    ],
+    "gallery": ["/images/ai-interview-assistant_landing_page.png"],
     "project_type": "web",
-    "platforms": [
-      "web"
-    ],
-    "level": "Advanced",
-    "build_time": "4 weeks",
+    "platforms": ["web"],
+    "level": "Moderate",
+    "build_time": "31 Jan - 19 Aug",
     "year": "2026",
     "status": "Live",
-    "tech_stack": [
-      "React",
-      "Node.js",
-      "Groq AI",
-      "WebRTC",
-      "Web Speech API"
-    ],
+    "tech_stack": ["React", "Node.js", "Groq AI", "Web Speech API", "Python"],
     "steps": [
       {
         "title": "Voice input pipeline",
@@ -102,102 +83,12 @@
         "detail": "Built the question flow, timer, and results screen so a full mock interview feels continuous and realistic."
       }
     ],
-    "documents": [
-      {
-        "label": "Scoring Pipeline",
-        "type": "architecture",
-        "description": "How transcribed answers flow into Groq and map back to a structured score."
-      }
-    ],
     "links": {
       "visit": "https://ai-interview-assistant-ecru-gamma.vercel.app/",
       "repo": "https://github.com/aj-aditya19/AI-Interview-Assistant",
       "apk": null
     },
     "featured": true
-  },
-  {
-    "id": "medi-setu",
-    "name": "MediSetu",
-    "tagline": "Your trusted health companion for seamless medical consultations.",
-    "description": "A telemedicine platform that connects patients with healthcare providers for remote consultations, prescription management, and follow-up care.",
-    "cover_image": "/images/medi_landing_page.png",
-    "gallery": [
-      "/images/medi_landing_page.png"
-    ],
-    "project_type": "web",
-    "platforms": [
-      "web"
-    ],
-    "level": "Advanced",
-    "build_time": "4 weeks",
-    "year": "2026",
-    "status": "Live",
-    "tech_stack": [
-      "React",
-      "Node.js",
-      "Groq AI",
-      "WebRTC",
-      "Web Speech API"
-    ],
-    "steps": [
-      {
-        "title": "Voice input pipeline",
-        "detail": "Integrated the Web Speech API to capture spoken answers and transcribe them in real time for scoring."
-      }
-    ],
-    "documents": [
-      {
-        "label": "Scoring Pipeline",
-        "type": "architecture",
-        "description": "How transcribed answers flow into Groq and map back to a structured score."
-      }
-    ],
-    "links": {
-      "visit": "https://swasthya-connect--ajaditya1907.replit.app/",
-      "repo": "https://github.com/aj-aditya19/Swasthya-Connect",
-      "apk": null
-    },
-    "featured": true
-  },
-  {
-    "id": "apnastay",
-    "name": "ApnaStay",
-    "tagline": "Property rental and accommodation discovery platform.",
-    "description": "A property rental and accommodation platform for finding the right stay, with listing search, filters, and a clean booking-style browsing experience.",
-    "cover_image": "/images/apnastay_landing_page.png",
-    "gallery": [
-      "/images/apnastay_landing_page.png"
-    ],
-    "project_type": "web",
-    "platforms": [
-      "web"
-    ],
-    "level": "Intermediate",
-    "build_time": "2 weeks",
-    "year": "2025",
-    "status": "Live",
-    "tech_stack": [
-      "React",
-      "Node.js"
-    ],
-    "steps": [
-      {
-        "title": "Listing search & filters",
-        "detail": "Built search and filtering across property listings for location, price, and type."
-      },
-      {
-        "title": "Booking-style UI",
-        "detail": "Designed a clean, browsing-first interface modeled on real accommodation platforms."
-      }
-    ],
-    "documents": [],
-    "links": {
-      "visit": "https://apnastay-s5fk.onrender.com/",
-      "repo": "https://github.com/aj-aditya19/ApnaStay",
-      "apk": null
-    },
-    "featured": false
   },
   {
     "id": "myvault",
@@ -207,21 +98,12 @@
     "cover_image": "/images/myvault.png",
     "gallery": [],
     "project_type": "app",
-    "platforms": [
-      "app"
-    ],
-    "level": "Intermediate",
+    "platforms": ["app"],
+    "level": "Moderate",
     "build_time": "10 days",
     "year": "2025",
     "status": "Live",
-    "tech_stack": [
-      "Flutter",
-      "Dart",
-      "Firebase",
-      "AES Encryption",
-      "Provider",
-      "Material 3"
-    ],
+    "tech_stack": ["Flutter", "Dart", "Firebase", "AES Encryption"],
     "steps": [
       {
         "title": "Encryption layer",
@@ -252,6 +134,7 @@
     },
     "featured": false
   },
+
   {
     "id": "hover-dictionary",
     "name": "Hover Dictionary",
@@ -260,10 +143,8 @@
     "cover_image": "/images/hover-dictionary.png",
     "gallery": [],
     "project_type": "app",
-    "platforms": [
-      "app"
-    ],
-    "level": "Advanced",
+    "platforms": ["app"],
+    "level": "Moderate",
     "build_time": "—",
     "year": "2026",
     "status": "Open source",
@@ -305,52 +186,67 @@
     "featured": false
   },
   {
-    "id": "internal-helpdesk",
-    "name": "Deskline — Internal Helpdesk",
-    "tagline": "IT ticketing system with real-time updates and automatic SLA escalation.",
-    "description": "A full-stack internal tool for raising and resolving IT and support tickets. Employees see their own tickets while admins see everything and assign work, with live updates over Socket.io and an hourly job that escalates unassigned tickets by email once they breach the SLA.",
-    "cover_image": "/images/internal-helpdesk.png",
-    "gallery": [],
+    "id": "medi-setu",
+    "name": "MediSetu",
+    "tagline": "Your trusted health companion for seamless medical consultations.",
+    "description": "A telemedicine platform that connects patients with healthcare providers for remote consultations, prescription management, and follow-up care.",
+    "cover_image": "/images/medi_landing_page.png",
+    "gallery": ["/images/medi_landing_page.png"],
     "project_type": "web",
-    "platforms": [
-      "web"
-    ],
-    "level": "Advanced",
-    "build_time": "—",
+    "platforms": ["web"],
+    "level": "Minor",
+    "build_time": "4 weeks",
     "year": "2026",
-    "status": "Open source",
-    "tech_stack": [
-      "React",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "Socket.io",
-      "JWT",
-      "node-cron",
-      "Nodemailer"
-    ],
+    "status": "Live",
+    "tech_stack": ["React", "Node.js", "Groq AI", "WebRTC", "Web Speech API"],
     "steps": [
       {
-        "title": "Auth & role-based access",
-        "detail": "JWT + bcrypt auth with employee and admin roles, enforced on the API itself so the frontend is never trusted to hide data."
+        "title": "Voice input pipeline",
+        "detail": "Integrated the Web Speech API to capture spoken answers and transcribe them in real time for scoring."
+      }
+    ],
+    "documents": [
+      {
+        "label": "Scoring Pipeline",
+        "type": "architecture",
+        "description": "How transcribed answers flow into Groq and map back to a structured score."
+      }
+    ],
+    "links": {
+      "visit": "https://swasthya-connect--ajaditya1907.replit.app/",
+      "repo": "https://github.com/aj-aditya19/Swasthya-Connect",
+      "apk": null
+    },
+    "featured": true
+  },
+  {
+    "id": "apnastay",
+    "name": "ApnaStay",
+    "tagline": "Property rental and accommodation discovery platform.",
+    "description": "A property rental and accommodation platform for finding the right stay, with listing search, filters, and a clean booking-style browsing experience.",
+    "cover_image": "/images/apnastay_landing_page.png",
+    "gallery": ["/images/apnastay_landing_page.png"],
+    "project_type": "web",
+    "platforms": ["web"],
+    "level": "Moderate",
+    "build_time": "2 weeks",
+    "year": "2025",
+    "status": "Live",
+    "tech_stack": ["React", "Node.js"],
+    "steps": [
+      {
+        "title": "Listing search & filters",
+        "detail": "Built search and filtering across property listings for location, price, and type."
       },
       {
-        "title": "Ticket state machine",
-        "detail": "Tickets move Open → In Progress → Resolved → Closed, with reopening allowed, validated server-side."
-      },
-      {
-        "title": "Real-time sync",
-        "detail": "Authenticated Socket.io rooms push ticket and comment events only to the users allowed to see them."
-      },
-      {
-        "title": "SLA escalation",
-        "detail": "A node-cron job runs hourly, finds unassigned open tickets past the SLA window, emails admins once, and marks them escalated."
+        "title": "Booking-style UI",
+        "detail": "Designed a clean, browsing-first interface modeled on real accommodation platforms."
       }
     ],
     "documents": [],
     "links": {
-      "visit": null,
-      "repo": "https://github.com/aj-aditya19/Internal-Helpdesk",
+      "visit": "https://apnastay-s5fk.onrender.com/",
+      "repo": "https://github.com/aj-aditya19/ApnaStay",
       "apk": null
     },
     "featured": false
@@ -361,14 +257,10 @@
     "tagline": "Laundry management system built for a real dry cleaning shop.",
     "description": "A freelance Laundry Management System that digitises shop operations: customer records, multi-item laundry orders, delivery dates, payment tracking and a five-stage order status flow from Order Received to Delivered.",
     "cover_image": "/images/laundry-shop_landing_page.png",
-    "gallery": [
-      "/images/laundry-shop_landing_page.png"
-    ],
+    "gallery": ["/images/laundry-shop_landing_page.png"],
     "project_type": "web",
-    "platforms": [
-      "web"
-    ],
-    "level": "Intermediate",
+    "platforms": ["web"],
+    "level": "Minor",
     "build_time": "—",
     "year": "2026",
     "status": "Live",
@@ -414,10 +306,8 @@
     "cover_image": "/images/deepwork.png",
     "gallery": [],
     "project_type": "web",
-    "platforms": [
-      "web"
-    ],
-    "level": "Beginner",
+    "platforms": ["web"],
+    "level": "Minor",
     "build_time": "5–6 hours",
     "year": "2026",
     "status": "Open source",

@@ -35,15 +35,10 @@ export default function Hero() {
           initial="hidden"
           animate="show"
         >
-          <motion.div variants={item} className="hero-status">
-            <span className="hero-status-dot" />
-            Available for new projects
-          </motion.div>
-
           <motion.h1 variants={item} className="hero-title">
             I build things that
             <br />
-            <span className="gradient-text">actually ship.</span>
+            <span className="gradient-text">actually worthy.</span>
           </motion.h1>
 
           <motion.p variants={item} className="hero-sub">
