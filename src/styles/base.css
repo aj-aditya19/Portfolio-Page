@@ -1,0 +1,254 @@
+/* ===== BASE: variables, body, shared utilities (sabse pehle import hoti hai) ===== */
+:root {
+  color-scheme: light;
+  --ink: #1f2a44;
+  --hl: #ffe45e;
+  --pink: #ff8fab;
+  --mint: #8ee3c2;
+  --sky: #8ec5ff;
+  --org: #ff9f43;
+  --red: #e5484d;
+  --paper: #fbf7ea;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  font:
+    400 19px/1.5 "Kalam",
+    system-ui,
+    sans-serif;
+  overflow-x: hidden;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    transparent 0 35px,
+    #cfe3f5 35px 37px
+  );
+}
+body::before {
+  content: "";
+  position: fixed;
+  left: 64px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #f4a6a6;
+  z-index: 0;
+  pointer-events: none;
+}
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: inherit;
+}
+button {
+  font-family: inherit;
+  color: inherit;
+}
+::selection {
+  background: var(--hl);
+}
+.w {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px;
+  position: relative;
+  z-index: 1;
+}
+.cv {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+}
+
+/* buttons */
+.cta {
+  background: var(--red);
+  color: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 40px 24px 40px 24px;
+  padding: 10px 22px;
+  font:
+    700 18px "Kalam",
+    sans-serif;
+  text-decoration: none;
+  box-shadow: 3px 4px 0 var(--ink);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s;
+  white-space: nowrap;
+}
+.cta:hover {
+  transform: rotate(-3deg) scale(1.05);
+  color: var(--red);
+  background: #fff;
+}
+.cta:active {
+  transform: scale(0.93, 0.88);
+}
+.cta.alt {
+  background: #fff;
+  color: var(--ink);
+}
+.cta.alt:hover {
+  color: #fff;
+  background: var(--ink);
+}
+.cta:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* section heading */
+section.sec {
+  padding: 60px 0 30px;
+}
+.sn {
+  font-size: 28px;
+  color: var(--red);
+}
+h1 {
+  font-size: clamp(46px, 8.4vw, 86px);
+  line-height: 1.05;
+  margin: 4px 0 14px;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+}
+h2 {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: clamp(46px, 7vw, 68px);
+  line-height: 1.05;
+  margin: 0 0 6px;
+}
+.sub {
+  margin: 0 0 30px;
+  max-width: 620px;
+}
+.mk {
+  background: linear-gradient(
+    transparent 55%,
+    var(--hl) 55% 92%,
+    transparent 92%
+  );
+  padding: 0 6px;
+}
+
+/* scroll reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(40px) scale(0.94);
+  transition:
+    opacity 0.6s,
+    transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+  transition-delay: calc(var(--i, 0) * 0.12s);
+}
+.rv.in {
+  opacity: 1;
+  transform: rotate(var(--r, 0deg));
+}
+
+/* shared small pieces */
+.tg {
+  display: inline-block;
+  font: 600 13px monospace;
+  background: #fff0b8;
+  border-radius: 12px;
+  padding: 2px 9px;
+  margin: 0 4px 6px 0;
+}
+.lnk {
+  background: none;
+  border: none;
+  font: 700 19px "Kalam";
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-underline-offset: 4px;
+}
+.lnk:hover {
+  color: var(--red);
+}
+.lnk:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  text-decoration: none;
+}
+.x {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  z-index: 5;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  border: 3px solid var(--ink);
+  font: 700 22px/1 "Kalam";
+  cursor: pointer;
+  box-shadow: 2px 3px 0 var(--ink);
+}
+.x:hover {
+  transform: rotate(90deg) scale(1.08);
+  transition: transform 0.2s;
+}
+.cf {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--ink);
+  pointer-events: none;
+  z-index: 200;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotate(-1.5deg) scale(0.96);
+  }
+}
+
+@media (max-width: 760px) {
+  body::before {
+    left: 14px;
+  }
+  .w {
+    padding: 0 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .sc {
+    stroke-dashoffset: 0;
+  }
+  .tl::before {
+    transform: none;
+  }
+  #pl {
+    display: none;
+  }
+}

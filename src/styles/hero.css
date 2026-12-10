@@ -1,0 +1,34 @@
+/* ===== sections/Hero.jsx + components/Odometer.jsx ===== */
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:30px;padding:56px 0 50px}
+.hero>div{flex:1 1 440px}
+.hi{font-size:40px;color:var(--red);display:inline-block;transform:rotate(-3deg)}
+.wr{position:relative;display:inline-block}
+.wr svg{position:absolute;left:0;bottom:-14px;width:100%;height:22px;overflow:visible}
+.sc{fill:none;stroke:var(--red);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.2s .6s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.lead{font-size:22px;max-width:520px;margin:0 0 24px}
+.btns{display:flex;gap:14px;flex-wrap:wrap}
+.stats{display:flex;gap:44px;margin-top:34px;flex-wrap:wrap}
+.lb{font-size:17px}
+
+/* odometer */
+.odo{display:flex;align-items:flex-end;font:700 74px/1 'Caveat',cursive;color:var(--red)}
+.col{height:1em;overflow:hidden;width:.52em}
+.col div{transition:transform 2s cubic-bezier(.2,.9,.25,1.05)}
+.col i{display:block;font-style:normal;height:1em;text-align:center}
+.odo .dt{width:.25em;text-align:center}
+.odo small{font-size:.42em;color:var(--ink);line-height:1.9;margin-left:4px}
+
+/* polaroid photo */
+.pol{position:relative;max-width:380px;margin:0 auto;background:#fff;padding:16px 16px 56px;border:3px solid var(--ink);transform:rotate(3deg);box-shadow:8px 10px 0 rgba(31,42,68,.25);animation:sway 5s ease-in-out infinite}
+.pol::before{content:"";position:absolute;left:50%;top:-18px;width:120px;height:34px;margin-left:-60px;background:rgba(255,228,94,.85);transform:rotate(-4deg);border-left:3px dotted rgba(31,42,68,.3);border-right:3px dotted rgba(31,42,68,.3)}
+.ph{aspect-ratio:1;border:3px solid var(--ink);overflow:hidden;background:repeating-linear-gradient(45deg,#FFE9A8 0 14px,#FFF4C8 14px 28px)}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.pol .cap{position:absolute;bottom:12px;left:0;right:0;text-align:center;font-size:30px}
+@keyframes sway{50%{transform:rotate(-2deg) translateY(-8px)}}
+.tag{position:absolute;font:700 16px monospace;background:#fff;border:3px solid var(--ink);border-radius:30px;padding:5px 14px;animation:bob 3s ease-in-out infinite;z-index:2}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+
+@media (max-width:760px){
+  .odo{font-size:62px}
+}

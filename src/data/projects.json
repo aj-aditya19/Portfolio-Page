@@ -23,11 +23,11 @@
     ],
     "steps": [
       {
-        "title": "Architecture & real-time layer",
-        "detail": "Designed the room/lobby system and chose Socket.io for bi-directional game-state sync between every connected client."
+        "title": "Real-Time layer",
+        "detail": "Designed the system in the room where I choose Socket.io for bi-directional game-state sync between users."
       },
       {
-        "title": "Backend game engine",
+        "title": "Game engine in Backend",
         "detail": "Built the Node.js server to generate boards, validate calls, detect win patterns, and broadcast state diffs to all players in a room."
       },
       {
@@ -132,7 +132,7 @@
       "repo": "https://github.com/aj-aditya19/MyVault",
       "apk": "https://github.com/aj-aditya19/MyVault/releases/download/v.21.9/MyVault.apk"
     },
-    "featured": false
+    "featured": true
   },
 
   {
@@ -217,7 +217,7 @@
       "repo": "https://github.com/aj-aditya19/Swasthya-Connect",
       "apk": null
     },
-    "featured": true
+    "featured": false
   },
   {
     "id": "apnastay",

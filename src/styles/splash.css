@@ -1,0 +1,85 @@
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: var(--paper);
+  background-image: repeating-linear-gradient(
+    transparent 0 35px,
+    #cfe3f5 35px 37px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+  cursor: pointer;
+}
+.splash::before {
+  content: "";
+  position: absolute;
+  left: 64px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: #f4a6a6;
+}
+.splash.out {
+  opacity: 0;
+  transform: translateY(-30px);
+  pointer-events: none;
+}
+.sp-w {
+  font:
+    700 clamp(54px, 12vw, 120px)/1.1 "Caveat",
+    cursive;
+  animation: wd 0.45s ease-out;
+  text-align: center;
+  padding: 0 20px;
+}
+.sp-w.fin {
+  color: var(--red);
+}
+@keyframes wd {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotate(-3deg);
+  }
+}
+.sp-i {
+  width: min(280px, 70vw);
+  background: #fff;
+  border: 3px solid var(--ink);
+  padding: 12px 12px 44px;
+  box-shadow: 8px 10px 0 rgba(31, 42, 68, 0.25);
+  transform: rotate(3deg);
+  animation: pop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1);
+  position: relative;
+}
+.sp-i img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 3px solid var(--ink);
+}
+.sp-i span {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 28px;
+}
+.skip {
+  position: absolute;
+  bottom: 26px;
+  right: 30px;
+  font-size: 20px;
+  opacity: 0.6;
+}
+
+@media (max-width: 760px) {
+  .splash::before {
+    left: 14px;
+  }
+}

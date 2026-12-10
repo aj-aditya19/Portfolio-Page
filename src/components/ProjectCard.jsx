@@ -1,112 +1,88 @@
-import React, { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Globe, Smartphone, ArrowUpRight, Download } from "lucide-react";
+import React from "react";
 import {
   getPrimaryAction,
   triggerPrimaryAction,
 } from "../hooks/useProjectAction";
-import "./ProjectCard.css";
 
-export default function ProjectCard({ project, onOpen, index = 0 }) {
-  const ref = useRef(null);
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
+const TILTS = [-2, 1.5, -1];
 
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [10, -10]), {
-    stiffness: 200,
-    damping: 20,
-  });
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-10, 10]), {
-    stiffness: 200,
-    damping: 20,
-  });
-
-  function handleMouseMove(e) {
-    const rect = ref.current.getBoundingClientRect();
-    x.set((e.clientX - rect.left) / rect.width - 0.5);
-    y.set((e.clientY - rect.top) / rect.height - 0.5);
-  }
-
-  function handleLeave() {
-    x.set(0);
-    y.set(0);
-  }
-
+export default function ProjectCard({
+  project,
+  onOpen,
+  index = 0,
+  reveal = true,
+}) {
   const action = getPrimaryAction(project);
-  const TypeIcon = project.project_type === "app" ? Smartphone : Globe;
+  const rot = TILTS[index % TILTS.length];
+
+  function tilt(e) {
+    if (
+      e.pointerType === "touch" ||
+      matchMedia("(prefers-reduced-motion:reduce)").matches
+    )
+      return;
+    const c = e.currentTarget;
+    const r = c.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width;
+    const y = (e.clientY - r.top) / r.height;
+    c.style.transform = `rotateY(${(x - 0.5) * 16}deg) rotateX(${(0.5 - y) * 16}deg) scale(1.04)`;
+  }
 
   return (
-    <motion.div
-      className="project-card-wrap"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.5, delay: index * 0.07 }}
+    <div
+      className={`pc ${reveal ? "rv" : ""}`}
+      style={{
+        "--r": `${rot}deg`,
+        "--i": reveal ? index % 3 : 0,
+        transform: reveal ? undefined : `rotate(${rot}deg)`,
+      }}
+      onPointerMove={tilt}
+      onPointerLeave={(e) =>
+        (e.currentTarget.style.transform = reveal ? "" : `rotate(${rot}deg)`)
+      }
+      onClick={() => onOpen(project)}
     >
-      <motion.div
-        ref={ref}
-        className="project-card"
-        style={{ rotateX, rotateY }}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleLeave}
-        onClick={() => onOpen(project)}
-      >
-        <div className="project-card-media">
-          <img src={project.cover_image} alt={project.name} loading="lazy" />
-          <span className="project-type-badge">
-            <TypeIcon size={13} />
-            {project.project_type === "app" ? "App" : "Web"}
+      <div className="stamp">{project.level}</div>
+      <div className="pp">
+        <img src={project.cover_image} alt={project.name} loading="lazy" />
+        <span className="kind">
+          {project.project_type === "app" ? "📱 App" : "🌐 Web"}
+        </span>
+      </div>
+      <h3>{project.name}</h3>
+      <p>{project.tagline}</p>
+      <div className="tgs">
+        {project.tech_stack.slice(0, 4).map((t) => (
+          <span className="tg" key={t}>
+            {t}
           </span>
-        </div>
-
-        <div className="project-card-body">
-          <div className="project-card-head">
-            <h3>{project.name}</h3>
-            <span className="project-level pill">{project.level}</span>
-          </div>
-          <p className="project-card-tagline">{project.tagline}</p>
-
-          <div className="project-card-tech">
-            {project.tech_stack.slice(0, 4).map((t) => (
-              <span key={t} className="tech-chip">
-                {t}
-              </span>
-            ))}
-            {project.tech_stack.length > 4 && (
-              <span className="tech-chip tech-chip-more">
-                +{project.tech_stack.length - 4}
-              </span>
-            )}
-          </div>
-
-          <div className="project-card-footer">
-            <button
-              className="project-action-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                triggerPrimaryAction(project);
-              }}
-              disabled={action.type === "none"}
-            >
-              {action.type === "download" ? (
-                <Download size={14} />
-              ) : (
-                <ArrowUpRight size={14} />
-              )}
-              {action.label}
-            </button>
-            <button
-              className="project-detail-link"
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpen(project);
-              }}
-            >
-              Details
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </motion.div>
+        ))}
+        {project.tech_stack.length > 4 && (
+          <span className="tg">+{project.tech_stack.length - 4}</span>
+        )}
+      </div>
+      <div className="vl">
+        <button
+          className="lnk"
+          disabled={action.type === "none"}
+          onClick={(e) => {
+            e.stopPropagation();
+            triggerPrimaryAction(project);
+          }}
+        >
+          {action.type === "download" ? "⬇" : "↗"} {action.label}
+        </button>
+        <button
+          className="lnk"
+          style={{ textDecoration: "none", opacity: 0.7 }}
+          onClick={(e) => {
+            e.stopPropagation();
+            onOpen(project);
+          }}
+        >
+          Details
+        </button>
+      </div>
+    </div>
   );
 }

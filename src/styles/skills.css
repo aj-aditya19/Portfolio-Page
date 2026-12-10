@@ -1,0 +1,8 @@
+/* ===== sections/Skills.jsx + components/Sticker.jsx ===== */
+.grp{font-size:20px;font-weight:700;margin:20px 0 10px;text-transform:uppercase;letter-spacing:2px}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.sk{font:700 19px 'Kalam';border:3px solid var(--ink);border-radius:30px 24px 30px 24px;padding:10px 20px;cursor:grab;user-select:none;touch-action:none;box-shadow:0 4px 0 var(--ink);transition:box-shadow .15s}
+.sk.dg{cursor:grabbing;box-shadow:0 14px 0 rgba(31,42,68,.3);z-index:9;position:relative}
+.sk.dp{animation:land .45s}
+@keyframes land{30%{scale:.9 1.12}60%{scale:1.08 .94}}
+.hint{font-size:16px;opacity:.7;margin-top:14px}

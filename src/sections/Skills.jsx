@@ -1,86 +1,39 @@
-import React, { useState, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { TECH_STACK } from "../data/techStack";
-import BrandIcon from "../components/BrandIcon";
-import "./Skills.css";
+import React from "react";
+import Sticker from "../components/Sticker";
+import { color } from "../utils";
+import skills from "../data/skills.json";
 
 export default function Skills() {
-  const categories = useMemo(
-    () => ["All", ...TECH_STACK.map((g) => g.category)],
-    [],
-  );
-  const [active, setActive] = useState("All");
-
-  const visibleGroups =
-    active === "All"
-      ? TECH_STACK
-      : TECH_STACK.filter((g) => g.category === active);
+  const groups = [
+    ...skills.groups.map((g) => ({
+      title: g.title,
+      items: g.items.map((i) => i.name),
+    })),
+    { title: "Tools", items: skills.tools },
+  ];
+  let n = 0;
 
   return (
-    <section id="skills" className="section skills">
-      <div className="container">
-        <div className="eyebrow">02 — Tech Stack</div>
-        <h2 className="section-title">
-          The <span className="gradient-text">stack</span> behind the work.
-        </h2>
-        <p className="section-sub">Tools that I work on, I understand them.</p>
-
-        <div className="stack-filters">
-          {categories.map((cat) => (
-            <button
-              key={cat}
-              className={`filter-chip ${active === cat ? "filter-chip-active" : ""}`}
-              onClick={() => setActive(cat)}
-            >
-              {cat}
-            </button>
-          ))}
-        </div>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            className="stack-groups"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.25 }}
-          >
-            {visibleGroups.map((group) => (
-              <div className="stack-group" key={group.category}>
-                {active === "All" && (
-                  <h3 className="stack-group-title">{group.category}</h3>
-                )}
-                <div className="stack-grid">
-                  {group.items.map((tech, i) => (
-                    <motion.div
-                      className="tech-tile card-surface"
-                      key={tech.name}
-                      initial={{ opacity: 0, y: 16 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-40px" }}
-                      transition={{ duration: 0.35, delay: i * 0.04 }}
-                      whileHover={{ y: -4 }}
-                    >
-                      <div
-                        className="tech-tile-glow"
-                        style={{ background: tech.hex }}
-                        aria-hidden="true"
-                      />
-                      <BrandIcon
-                        path={tech.path}
-                        hex={tech.hex}
-                        title={tech.name}
-                        size={32}
-                      />
-                      <span className="tech-tile-name">{tech.name}</span>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
+    <section className="sec" id="skills">
+      <div className="sn cv">02 — tech stack</div>
+      <h2>
+        The <span className="mk">stack</span> behind the work.
+      </h2>
+      <p className="sub">Tools I actually work on, and understand.</p>
+      {groups.map((g) => (
+        <React.Fragment key={g.title}>
+          <div className="grp">{g.title}</div>
+          <div className="chips">
+            {g.items.map((name) => (
+              <Sticker key={name} bg={color(n++)}>
+                {name}
+              </Sticker>
             ))}
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        </React.Fragment>
+      ))}
+      <div className="hint">
+        Stickers can be grabbed &amp; thrown around — try it!
       </div>
     </section>
   );

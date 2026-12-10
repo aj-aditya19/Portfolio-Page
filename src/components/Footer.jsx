@@ -1,14 +1,14 @@
-import React from 'react';
-import profile from '../data/profile.json';
-import './Footer.css';
+import React from "react";
+import profile from "../data/profile.json";
 
 export default function Footer() {
   return (
-    <footer className="footer">
-      <div className="container footer-inner">
-        <span>© {new Date().getFullYear()} {profile.name}. Built with React.</span>
-        <a href="#hero" className="footer-top">Back to top ↑</a>
-      </div>
+    <footer className="ft">
+      <span>
+        {new Date().getFullYear()} {profile.name}. Built with React &amp; lots
+        of ☕
+      </span>
+      <a href="#top">Back to top ↑</a>
     </footer>
   );
 }

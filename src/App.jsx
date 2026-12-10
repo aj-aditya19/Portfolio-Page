@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { ThemeProvider } from "./context/ThemeContext";
+import React, { useState, useCallback } from "react";
 import Splash from "./components/Splash";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -8,26 +7,32 @@ import About from "./sections/About";
 import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
 import Experience from "./sections/Experience";
-import Contact from "./sections/Contact";
 import Education from "./sections/Education";
-import "./styles/tokens.css";
-import "./App.css";
+import Contact from "./sections/Contact";
+import { useReveal } from "./hooks/useReveal";
+import "./styles/base.css";
+import "./styles/header.css";
+import "./styles/hero.css";
+import "./styles/about.css";
+import "./styles/skills.css";
+import "./styles/projects.css";
+import "./styles/projectModal.css";
+import "./styles/allProjects.css";
+import "./styles/timeline.css";
+import "./styles/contact.css";
+import "./styles/footer.css";
+import "./styles/splash.css";
 
 export default function App() {
   const [loading, setLoading] = useState(true);
+  const done = useCallback(() => setLoading(false), []);
+  useReveal();
 
   return (
-    <ThemeProvider>
-      {loading && (
-        <Splash
-          onDone={() => {
-            console.log("Splash done");
-            setLoading(false);
-          }}
-        />
-      )}
+    <>
+      {loading && <Splash onDone={done} />}
       <Header />
-      <main>
+      <main className="w" id="top">
         <Hero />
         <About />
         <Skills />
@@ -35,8 +40,8 @@ export default function App() {
         <Experience />
         <Education />
         <Contact />
+        <Footer />
       </main>
-      <Footer />
-    </ThemeProvider>
+    </>
   );
 }

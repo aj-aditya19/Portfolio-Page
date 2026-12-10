@@ -1,110 +1,49 @@
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import ronaldoImage from "../../public/images/ronaldo.png";
-import "./Splash.css";
 
-const WORDS = ["Building", "Designing", "Deploying", "Aditya Jaiswal"];
+const WORDS = ["Building", "Designing", "Deploying", "AJ-19"];
 
 export default function Splash({ onDone }) {
   const [index, setIndex] = useState(0);
-  const [showRonaldo, setShowRonaldo] = useState(false);
-  const [exiting, setExiting] = useState(false);
+  const [photo, setPhoto] = useState(false);
+  const [out, setOut] = useState(false);
 
   useEffect(() => {
-    const WORD_DELAY = 1000;
-
     if (index < WORDS.length - 1) {
-      const timer = setTimeout(() => {
-        setIndex((prev) => prev + 1);
-      }, WORD_DELAY);
-
-      return () => clearTimeout(timer);
+      const t = setTimeout(() => setIndex((i) => i + 1), 900);
+      return () => clearTimeout(t);
     }
-
-    const ronaldoTimer = setTimeout(() => {
-      setShowRonaldo(true);
-    }, 1200);
-
-    const exitTimer = setTimeout(() => {
-      setExiting(true);
-    }, 3200);
-
-    const doneTimer = setTimeout(() => {
-      onDone();
-    }, 3900);
-
-    return () => {
-      clearTimeout(ronaldoTimer);
-      clearTimeout(exitTimer);
-      clearTimeout(doneTimer);
-    };
+    const a = setTimeout(() => setPhoto(true), 1200);
+    const b = setTimeout(() => setOut(true), 3200);
+    const c = setTimeout(onDone, 3900);
+    return () => [a, b, c].forEach(clearTimeout);
   }, [index, onDone]);
 
   return (
-    <AnimatePresence>
-      {!exiting && (
-        <motion.div
-          className="splash"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.8 }}
+    <div
+      className={`splash ${out ? "out" : ""}`}
+      onClick={() => {
+        setOut(true);
+        setTimeout(onDone, 500);
+      }}
+    >
+      {!photo ? (
+        <div
+          key={index}
+          className={`sp-w ${index === WORDS.length - 1 ? "fin" : ""}`}
         >
-          <div className="splash-grid" />
-          <div className="splash-content">
-            <AnimatePresence mode="wait">
-              {!showRonaldo ? (
-                <motion.span
-                  key={WORDS[index]}
-                  className={`splash-word ${
-                    index === WORDS.length - 1 ? "splash-word-final" : ""
-                  }`}
-                  initial={{
-                    opacity: 0,
-                    y: 30,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  exit={{
-                    opacity: 0,
-                    y: -30,
-                  }}
-                  transition={{
-                    duration: 0.4,
-                  }}
-                >
-                  {WORDS[index]}
-                </motion.span>
-              ) : (
-                <motion.img
-                  key="ronaldo"
-                  src={ronaldoImage}
-                  alt="Cristiano Ronaldo"
-                  className="ronaldo-image"
-                  initial={{
-                    opacity: 0,
-                    scale: 0.6,
-                    y: 40,
-                  }}
-                  animate={{
-                    opacity: 1,
-                    scale: 1,
-                    y: 0,
-                  }}
-                  exit={{
-                    opacity: 0,
-                  }}
-                  transition={{
-                    duration: 0.8,
-                    ease: "easeOut",
-                  }}
-                />
-              )}
-            </AnimatePresence>
-          </div>
-        </motion.div>
+          {index === WORDS.length - 1 ? (
+            <span className="mk">{WORDS[index]}</span>
+          ) : (
+            WORDS[index]
+          )}
+        </div>
+      ) : (
+        <div className="sp-i">
+          <img src="/images/ronaldo.png" alt="Cristiano Ronaldo" />
+          <span className="cv">SIUUU!</span>
+        </div>
       )}
-    </AnimatePresence>
+      <span className="skip cv">tap to skip →</span>
+    </div>
   );
 }

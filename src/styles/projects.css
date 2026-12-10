@@ -1,0 +1,13 @@
+/* ===== sections/Projects.jsx + components/ProjectCard.jsx ===== */
+.pj{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;perspective:1000px}
+.pc{width:316px;background:#fff;border:3px solid var(--ink);padding:14px 14px 18px;position:relative;box-shadow:7px 9px 0 rgba(31,42,68,.25);transition:transform .2s ease-out;margin-top:14px;cursor:pointer;display:flex;flex-direction:column}
+.pc::before{content:"";position:absolute;left:50%;top:-16px;width:96px;height:30px;margin-left:-48px;background:rgba(142,229,194,.9);transform:rotate(3deg);border-left:3px dotted rgba(31,42,68,.3);border-right:3px dotted rgba(31,42,68,.3);z-index:2}
+.pp{aspect-ratio:16/10;border:3px solid var(--ink);overflow:hidden;margin-bottom:12px;background:var(--hl);position:relative}
+.pp img{width:100%;height:100%;object-fit:cover;object-position:top}
+.pc h3{font:700 32px 'Caveat';margin:0;line-height:1.1}
+.pc p{margin:6px 0 10px;font-size:17px;line-height:1.35}
+.pc .tgs{margin-bottom:4px}
+.stamp{position:absolute;right:-8px;top:28px;border:3px solid var(--red);color:var(--red);font:700 15px monospace;letter-spacing:2px;padding:3px 10px;transform:rotate(8deg);background:rgba(255,255,255,.9);border-radius:6px;z-index:3;text-transform:uppercase}
+.kind{position:absolute;left:8px;bottom:8px;background:#fff;border:2px solid var(--ink);border-radius:20px;font:700 13px monospace;padding:1px 10px}
+.vl{display:flex;justify-content:space-between;align-items:center;border-top:3px dashed var(--ink);margin-top:auto;padding-top:10px;font-weight:700}
+.view-all{text-align:center;margin-top:44px}

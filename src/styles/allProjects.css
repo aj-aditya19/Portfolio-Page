@@ -1,0 +1,18 @@
+/* ===== components/AllProjects.jsx ===== */
+.all{position:fixed;inset:0;z-index:60;overflow:auto;background-color:var(--paper);background-image:repeating-linear-gradient(transparent 0 35px,#CFE3F5 35px 37px);animation:fade .25s}
+.all::before{content:"";position:fixed;left:64px;top:0;bottom:0;width:3px;background:#F4A6A6;pointer-events:none}
+.all-h{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:3px dashed var(--ink);padding:14px 0 16px}
+.all-h .row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.all-h h2{font-size:clamp(38px,6vw,56px);margin:0}
+.all-h .x{position:static;flex:none}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+.ctrl input{max-width:380px;flex:1 1 240px}
+.fl{display:flex;gap:8px}
+.chip{border:3px solid var(--ink);background:#fff;border-radius:30px 20px 30px 20px;padding:4px 18px;font:700 17px 'Kalam';cursor:pointer;min-height:40px}
+.chip.on{background:var(--hl);box-shadow:0 3px 0 var(--ink);transform:rotate(-2deg)}
+.all-b{padding:34px 0 80px}
+.empty{text-align:center;font-size:22px;padding:60px 0}
+
+@media (max-width:760px){
+  .all::before{left:14px}
+}

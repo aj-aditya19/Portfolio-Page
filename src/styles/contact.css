@@ -1,0 +1,12 @@
+/* ===== sections/Contact.jsx ===== */
+.ct{display:flex;flex-wrap:wrap;gap:40px}
+.ct>div{flex:1 1 340px}
+.lk{display:flex;align-items:center;gap:12px;font-size:22px;text-decoration:none;min-height:48px;font-weight:700;transition:transform .2s}
+.lk:hover{color:var(--red);transform:translateX(8px)}
+form.fm{background:#fff;border:3px solid var(--ink);border-radius:36px 60px 36px 50px;padding:26px;box-shadow:8px 10px 0 rgba(31,42,68,.25);transform:rotate(1deg)}
+label{display:block;font-weight:700;margin:10px 0 4px}
+label span{font-weight:400;opacity:.7}
+input,textarea{width:100%;font:400 18px 'Kalam';border:3px solid var(--ink);border-radius:18px 24px 18px 24px;padding:10px 14px;background:#FFFBEA;color:var(--ink)}
+input:focus,textarea:focus{outline:4px solid var(--hl)}
+form.fm .cta{margin-top:18px;width:100%;justify-content:center;font-size:22px}
+.err{color:var(--red);font-weight:700;margin:10px 0 0}
